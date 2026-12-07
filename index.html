@@ -2,66 +2,57 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ПЛАМЯ — Страйкбольный клуб | Ленинград</title>
+<meta name="description" content="Страйкбольный клуб «Пламя»: игры с пиротехникой и бронетехникой на полигоне «Стальной Десант» в Красном Селе.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="flash" style="position:fixed;inset:0;background:#000;z-index:10000;pointer-events:none;animation:flash 1s ease-out forwards;"></div>
-<style>@keyframes flash{0%{opacity:1}100%{opacity:0}}</style>
 
 <div class="scene-bg"></div>
 <div class="smoke-layer"></div>
 <canvas id="particles"></canvas>
 
 <div class="flag">
-  <div class="flag-pole"></div>
   <div class="flag-fabric"></div>
+  <div class="flag-pole"></div>
 </div>
 
 <div class="cursor-crosshair" id="cursor">
-  <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="20" cy="20" r="14" stroke="#8b1a2a" stroke-width="1" fill="none" opacity="0.7"/>
-    <circle cx="20" cy="20" r="1.5" fill="#a82035"/>
-    <line x1="20" y1="4" x2="20" y2="12" stroke="#8b1a2a" stroke-width="1"/>
-    <line x1="20" y1="28" x2="20" y2="36" stroke="#8b1a2a" stroke-width="1"/>
-    <line x1="4" y1="20" x2="12" y2="20" stroke="#8b1a2a" stroke-width="1"/>
-    <line x1="28" y1="20" x2="36" y2="20" stroke="#8b1a2a" stroke-width="1"/>
+  <svg viewBox="0 0 36 36" fill="none" stroke="#ffffff" stroke-width="1">
+    <circle cx="18" cy="18" r="11"></circle>
+    <line x1="18" y1="0" x2="18" y2="7"></line>
+    <line x1="18" y1="29" x2="18" y2="36"></line>
+    <line x1="0" y1="18" x2="7" y2="18"></line>
+    <line x1="29" y1="18" x2="36" y2="18"></line>
   </svg>
 </div>
 <div class="cursor-dot" id="cursorDot"></div>
 
 <header>
-  <a href="index.html" class="logo">
-    <div class="logo-mark">П</div>
-    <span>ПЛАМЯ</span>
-  </a>
-
+  <a class="logo" href="index.html"><span class="logo-mark">П</span>ПЛАМЯ</a>
   <nav id="nav">
-    <a href="index.html" class="nav-link active">О клубе</a>
-    <a href="media.html" class="nav-link">Медиа</a>
-    <a href="raspisanie.html" class="nav-link">Расписание игр</a>
-    <a href="kontakty.html" class="nav-link">Контакты</a>
+    <a class="nav-link active" href="index.html" aria-current="page">О клубе</a>
+    <a class="nav-link" href="novosti.html">Новости</a>
+    <a class="nav-link" href="media.html">Медиа</a>
+    <a class="nav-link" href="raspisanie.html">Расписание</a>
+    <a class="nav-link" href="kontakty.html">Контакты</a>
   </nav>
-
   <div class="header-actions">
-    <button class="sound-toggle" id="soundBtn" aria-pressed="false">Звук</button>
-    <button class="burger" id="burger" aria-label="Меню">
+    <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="false">Звук</button>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 
-<section class="hero" id="home">
+<section class="hero">
   <div class="hero-label">Страйкбольный клуб · Ленинград</div>
   <h1 class="hero-title">ПЛАМЯ</h1>
-  <p class="hero-tagline">
-    Страйкбол со взрывами и бронетехникой на полигоне «Стальной Десант» в Красном Селе. Пиротехника, дымовые завесы, тактические бои.
-  </p>
+  <p class="hero-tagline">Страйкбол со взрывами и бронетехникой на полигоне «Стальной Десант» в Красном Селе. Пиротехника, дымовые завесы, тактические бои.</p>
   <div class="hero-buttons">
-    <a href="raspisanie.html" class="cta-btn">Расписание игр</a>
-    <a href="kontakty.html" class="cta-btn secondary">Связаться</a>
+    <a class="cta-btn" href="raspisanie.html">Расписание игр</a>
+    <a class="cta-btn secondary" href="kontakty.html">Связаться</a>
   </div>
   <div class="scroll-indicator">Прокрутка</div>
 </section>
@@ -69,18 +60,16 @@
 <section id="about">
   <div class="section-label">Раздел 01</div>
   <h2 class="section-title">О клубе</h2>
-
   <div class="about-block">
-    <p>Мы — страйкбольный клуб <strong>«Пламя»</strong>. Работаем совместно с центром тактической подготовки <em>«Оператор»</em> и танковым музеем <em>«Стальной Десант»</em>.</p>
+    <p>Мы — страйкбольный клуб <strong>«Пламя»</strong>. Работаем совместно с центром тактической подготовки «Оператор» и танковым музеем «Стальной Десант».</p>
     <p>Проводим приближённые к реальности игровые бои различных форматов — по отработанным или индивидуальным сценариям. Классические, дуэльные, масштабные и специальные.</p>
-    <p>В боях применяется <strong>пиротехника</strong>, в отдельных мероприятиях задействуется <strong>бронемашины</strong>. Мероприятия проходят в выходные на полигоне <em>«Стальной Десант»</em> в Красном Селе. Возможно проведение в будние дни по предварительной договорённости.</p>
+    <p>В боях применяется <em>пиротехника</em>, в отдельных мероприятиях задействуется бронетехника. Мероприятия проходят в выходные на полигоне «Стальной Десант» в Красном Селе. Возможно проведение в будние дни по предварительной договорённости.</p>
   </div>
 </section>
 
-<section id="equipment">
+<section id="gear">
   <div class="section-label">Раздел 02</div>
   <h2 class="section-title">Оснащение</h2>
-
   <div class="gear-grid">
     <div class="gear-item">
       <span class="gear-number">— 01</span>
@@ -118,18 +107,17 @@
 <section id="partners">
   <div class="section-label">Раздел 03</div>
   <h2 class="section-title">Партнёры</h2>
-
   <div class="partner-grid">
-    <div class="partner-card">
-      <div class="partner-label">Тактическая подготовка</div>
+    <a class="partner-card" href="https://t.me/TTC_OPERATOR" target="_blank" rel="noopener noreferrer" title="Открыть Telegram ЦТП «Оператор»">
+      <div class="partner-label">Тактическая подготовка · Telegram ↗</div>
       <div class="partner-name">ЦТП «Оператор»</div>
       <p class="partner-desc">Центр тактической подготовки. Совместные тренировки, инструкторская поддержка, профессиональный подход к подготовке бойцов.</p>
-    </div>
-    <div class="partner-card">
-      <div class="partner-label">Танковый музей и полигон</div>
+    </a>
+    <a class="partner-card" href="https://vk.ru/staldesant" target="_blank" rel="noopener noreferrer" title="Открыть сообщество «Стальной Десант» во ВКонтакте">
+      <div class="partner-label">Танковый музей и полигон · ВКонтакте ↗</div>
       <div class="partner-name">«Стальной Десант»</div>
       <p class="partner-desc">Танковый музей и полигон в Красном Селе. Бронетехника, пиротехника, дымовые завесы — атмосфера реального боя.</p>
-    </div>
+    </a>
   </div>
 </section>
 
@@ -137,6 +125,7 @@
   <div class="slogan">ПЛАМЯ</div>
   <div class="footer-links">
     <a href="index.html">О клубе</a>
+    <a href="novosti.html">Новости</a>
     <a href="media.html">Медиа</a>
     <a href="raspisanie.html">Расписание игр</a>
     <a href="kontakty.html">Контакты</a>

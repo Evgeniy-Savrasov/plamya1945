@@ -2,8 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Расписание игр — ПЛАМЯ | Страйкбольный клуб</title>
+<meta name="description" content="Расписание игр страйкбольного клуба «Пламя». Актуальные даты и анонсы — в Telegram клуба.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,64 +14,60 @@
 <canvas id="particles"></canvas>
 
 <div class="flag">
-  <div class="flag-pole"></div>
   <div class="flag-fabric"></div>
+  <div class="flag-pole"></div>
 </div>
 
 <div class="cursor-crosshair" id="cursor">
-  <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="20" cy="20" r="14" stroke="#8b1a2a" stroke-width="1" fill="none" opacity="0.7"/>
-    <circle cx="20" cy="20" r="1.5" fill="#a82035"/>
-    <line x1="20" y1="4" x2="20" y2="12" stroke="#8b1a2a" stroke-width="1"/>
-    <line x1="20" y1="28" x2="20" y2="36" stroke="#8b1a2a" stroke-width="1"/>
-    <line x1="4" y1="20" x2="12" y2="20" stroke="#8b1a2a" stroke-width="1"/>
-    <line x1="28" y1="20" x2="36" y2="20" stroke="#8b1a2a" stroke-width="1"/>
+  <svg viewBox="0 0 36 36" fill="none" stroke="#ffffff" stroke-width="1">
+    <circle cx="18" cy="18" r="11"></circle>
+    <line x1="18" y1="0" x2="18" y2="7"></line>
+    <line x1="18" y1="29" x2="18" y2="36"></line>
+    <line x1="0" y1="18" x2="7" y2="18"></line>
+    <line x1="29" y1="18" x2="36" y2="18"></line>
   </svg>
 </div>
 <div class="cursor-dot" id="cursorDot"></div>
 
 <header>
-  <a href="index.html" class="logo">
-    <div class="logo-mark">П</div>
-    <span>ПЛАМЯ</span>
-  </a>
-
+  <a class="logo" href="index.html"><span class="logo-mark">П</span>ПЛАМЯ</a>
   <nav id="nav">
-    <a href="index.html" class="nav-link">О клубе</a>
-    <a href="media.html" class="nav-link">Медиа</a>
-    <a href="raspisanie.html" class="nav-link active">Расписание игр</a>
-    <a href="kontakty.html" class="nav-link">Контакты</a>
+    <a class="nav-link" href="index.html">О клубе</a>
+    <a class="nav-link" href="novosti.html">Новости</a>
+    <a class="nav-link" href="media.html">Медиа</a>
+    <a class="nav-link active" href="raspisanie.html" aria-current="page">Расписание</a>
+    <a class="nav-link" href="kontakty.html">Контакты</a>
   </nav>
-
   <div class="header-actions">
-    <button class="sound-toggle" id="soundBtn" aria-pressed="false">Звук</button>
-    <button class="burger" id="burger" aria-label="Меню">
+    <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="false">Звук</button>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 
-<div class="page-head">
-  <div class="section-label">Раздел 05</div>
+<section class="page-head">
+  <div class="section-label">Раздел 06</div>
   <h1 class="section-title">Расписание игр</h1>
-</div>
+</section>
 
-<section style="padding-top:20px;">
-  <div class="next-game" id="nextGame"></div>
-
-  <div class="schedule-filters">
-    <button class="filter-btn active" data-filter="all">Все</button>
-    <button class="filter-btn" data-filter="upcoming">Предстоящие</button>
-    <button class="filter-btn" data-filter="past">Прошедшие</button>
+<section style="padding-top:0">
+  <div class="schedule-empty">
+    <strong>Здесь пока пусто.</strong><br>
+    Расписание игр ещё не опубликовано — более актуальная информация в нашем Telegram:
+    даты, форматы и свободные места появляются там в первую очередь.
   </div>
 
-  <div class="schedule-table" id="scheduleTable"></div>
+  <div class="cta-center">
+    <a class="cta-btn" href="https://t.me/plamya_airsoft" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+  </div>
 </section>
 
 <footer>
   <div class="slogan">ПЛАМЯ</div>
   <div class="footer-links">
     <a href="index.html">О клубе</a>
+    <a href="novosti.html">Новости</a>
     <a href="media.html">Медиа</a>
     <a href="raspisanie.html">Расписание игр</a>
     <a href="kontakty.html">Контакты</a>
@@ -80,142 +77,5 @@
 </footer>
 
 <script src="common.js"></script>
-<script>
-(function () {
-  var games = [
-    { code: 'ОП-010', date: '2026-11-29', name: 'Ожидание съёмки', format: 'Дуэль', place: 'Стальной Десант', status: 'open' },
-    { code: 'ОП-011', date: '2026-12-06', name: 'Ночной выход', format: 'Спецоперация', place: 'Лесной массив', status: 'few' },
-    { code: 'ОП-012', date: '2026-12-13', name: 'Бронелом', format: 'Масштабная', place: 'Стальной Десант', status: 'open' },
-    { code: 'ОП-013', date: '2026-12-20', name: 'Оборона периметра', format: 'Командная', place: 'Стальной Десант', status: 'open' },
-    { code: 'ОП-009', date: '2026-11-23', name: 'Захват объекта', format: 'Спецоперация', place: 'Стальной Десант', status: 'past' },
-    { code: 'ОП-008', date: '2026-11-16', name: 'Тень снайпера', format: 'Дуэль', place: 'Лесной массив', status: 'past' },
-    { code: 'ОП-007', date: '2026-11-09', name: 'Туман войны', format: 'Классика', place: 'Лесной массив', status: 'past' }
-  ];
-
-  var statusText = {
-    open: 'Набор открыт',
-    few: 'Мест мало',
-    closed: 'Закрыто',
-    cancelled: 'Отменено',
-    past: 'Прошло'
-  };
-
-  var months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-  var days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-
-  function parseDate(str) {
-    var p = str.split('-');
-    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
-  }
-
-  function formatDate(str) {
-    var d = parseDate(str);
-    var day = d.getDate();
-    var month = months[d.getMonth()];
-    var year = String(d.getFullYear()).slice(-2);
-    return day + ' ' + month + '.' + year + ' · ' + days[d.getDay()];
-  }
-
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  games.forEach(function (g) {
-    if (g.status !== 'cancelled' && g.status !== 'closed' && parseDate(g.date) < today) {
-      g.status = 'past';
-    }
-  });
-
-  games.sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); });
-
-  function renderNext() {
-    var container = document.getElementById('nextGame');
-    var upcoming = games.filter(function (g) { return g.status === 'open' || g.status === 'few'; });
-    upcoming.sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
-    var next = upcoming[0];
-
-    if (!next) {
-      container.innerHTML =
-        '<div class="next-game-label">Ближайшая игра</div>' +
-        '<div class="next-game-name">Набор ещё не открыт</div>' +
-        '<p class="next-game-meta">Следите за обновлениями в Telegram — расписание пополняется.</p>' +
-        '<a href="kontakty.html" class="cta-btn secondary">Связаться</a>';
-      return;
-    }
-
-    container.innerHTML =
-      '<div class="next-game-label">Ближайшая игра · ' + next.code + '</div>' +
-      '<div class="next-game-name">' + next.name + '</div>' +
-      '<p class="next-game-meta">' + formatDate(next.date) + ' · ' + next.format + ' · ' + next.place + '</p>' +
-      '<a href="kontakty.html" class="cta-btn">Записаться</a>';
-  }
-
-  function statusBadge(status) {
-    return '<span class="status-badge ' + status + '">' + statusText[status] + '</span>';
-  }
-
-  function actionCell(g) {
-    if (g.status === 'open' || g.status === 'few') {
-      return '<a href="kontakty.html">Записаться</a>';
-    }
-    if (g.status === 'past') {
-      return '<a href="media.html">В архив</a>';
-    }
-    return '<a href="#" class="closed">Закрыто</a>';
-  }
-
-  function renderTable(filter) {
-    var table = document.getElementById('scheduleTable');
-    var list = games.filter(function (g) {
-      if (filter === 'upcoming') return g.status === 'open' || g.status === 'few';
-      if (filter === 'past') return g.status === 'past';
-      return true;
-    });
-
-    if (list.length === 0) {
-      table.innerHTML = '<div class="schedule-empty">В этой категории пока нет игр.</div>';
-      return;
-    }
-
-    var html =
-      '<div class="schedule-row head">' +
-        '<div>Код</div>' +
-        '<div>Дата</div>' +
-        '<div>Сценарий</div>' +
-        '<div>Формат</div>' +
-        '<div>Полигон</div>' +
-        '<div>Статус</div>' +
-        '<div></div>' +
-      '</div>';
-
-    list.forEach(function (g) {
-      html +=
-        '<div class="schedule-row">' +
-          '<div class="cell-code">' + g.code + '</div>' +
-          '<div class="cell-date">' + formatDate(g.date) + '</div>' +
-          '<div class="cell-name">' + g.name + '</div>' +
-          '<div class="cell-format">' + g.format + '</div>' +
-          '<div class="cell-place">' + g.place + '</div>' +
-          '<div>' + statusBadge(g.status) + '</div>' +
-          '<div class="cell-action">' + actionCell(g) + '</div>' +
-        '</div>';
-    });
-
-    table.innerHTML = html;
-  }
-
-  var currentFilter = 'all';
-  document.querySelectorAll('.filter-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      currentFilter = btn.getAttribute('data-filter');
-      renderTable(currentFilter);
-    });
-  });
-
-  renderNext();
-  renderTable(currentFilter);
-})();
-</script>
 </body>
 </html>

@@ -1,29 +1,36 @@
 (function () {
+
+  /* ---------- Меню ---------- */
   const burger = document.getElementById('burger');
   const nav = document.getElementById('nav');
   if (burger && nav) {
     burger.addEventListener('click', function () {
       nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', nav.classList.contains('open') ? 'true' : 'false');
     });
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
+  /* ---------- Курсор ---------- */
   const cursor = document.getElementById('cursor');
   const cursorDot = document.getElementById('cursorDot');
   const finePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
 
   if (finePointer && cursor && cursorDot) {
     let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
     document.addEventListener('mousemove', function (e) {
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursorDot.style.left = mouseX + 'px';
       cursorDot.style.top = mouseY + 'px';
     });
+
     (function animateCursor() {
       cursorX += (mouseX - cursorX) * 0.15;
       cursorY += (mouseY - cursorY) * 0.15;
@@ -31,11 +38,13 @@
       cursor.style.top = cursorY + 'px';
       requestAnimationFrame(animateCursor);
     })();
+
     document.addEventListener('mouseover', function (e) {
       if (e.target.closest('a, button, .gear-item, .contact-card, .partner-card, .archive-item, .schedule-row')) {
         cursor.classList.add('hover');
       }
     });
+
     document.addEventListener('mouseout', function (e) {
       if (e.target.closest('a, button, .gear-item, .contact-card, .partner-card, .archive-item, .schedule-row')) {
         cursor.classList.remove('hover');
@@ -43,10 +52,12 @@
     });
   }
 
+  /* ---------- Частицы ---------- */
   const canvas = document.getElementById('particles');
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = canvas.getContext('2d');
     let W, H;
+
     function resize() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
@@ -58,6 +69,7 @@
       this.type = type;
       this.reset();
     }
+
     Particle.prototype.reset = function () {
       if (this.type === 'ash') {
         this.x = Math.random() * W;
@@ -81,6 +93,7 @@
         this.color = Math.random() > 0.6 ? '200,80,40' : '160,40,20';
       }
     };
+
     Particle.prototype.update = function () {
       this.x += this.speedX;
       this.y += this.speedY;
@@ -96,6 +109,7 @@
         if (this.life <= 0) this.reset();
       }
     };
+
     Particle.prototype.draw = function () {
       ctx.save();
       ctx.globalAlpha = this.opacity;
@@ -126,6 +140,7 @@
     })();
   }
 
+  /* ---------- Звук ---------- */
   const soundBtn = document.getElementById('soundBtn');
   if (soundBtn) {
     let audioCtx = null;
@@ -194,8 +209,128 @@
     });
   }
 
+  /* ---------- Медиа: фото и видео из папки images ---------- */
+  const mediaTiles = document.querySelectorAll('[data-media]');
+  if (mediaTiles.length) {
+    const MEDIA_DIR = 'images/';
+    const MEDIA_EXT = ['jpg', 'mp4', 'jpeg', 'png', 'webm', 'webp', 'mov', 'avif', 'gif', 'ogv'];
+    const VIDEO_EXT = ['mp4', 'webm', 'mov', 'ogv'];
+    const MEDIA_FILTER = 'saturate(0.75) brightness(0.8) contrast(1.05)';
+
+    function loadImage(url) {
+      return new Promise(function (resolve) {
+        const img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { resolve(null); };
+        img.src = url;
+      });
+    }
+
+    function loadVideo(url) {
+      return new Promise(function (resolve) {
+        const video = document.createElement('video');
+        let settled = false;
+
+        function done(result) {
+          if (settled) return;
+          settled = true;
+          video.onloadedmetadata = null;
+          video.onerror = null;
+          resolve(result);
+        }
+
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.preload = 'metadata';
+        video.onloadedmetadata = function () { done(video); };
+        video.onerror = function () { done(null); };
+        setTimeout(function () { done(null); }, 8000);
+        video.src = url + '#t=0.1';
+        video.load();
+      });
+    }
+
+    async function findMedia(num) {
+      for (let i = 0; i < MEDIA_EXT.length; i++) {
+        const ext = MEDIA_EXT[i];
+        const url = MEDIA_DIR + num + '.' + ext;
+        if (VIDEO_EXT.indexOf(ext) !== -1) {
+          const video = await loadVideo(url);
+          if (video) return { el: video, url: url, type: 'video' };
+        } else {
+          const img = await loadImage(url);
+          if (img) return { el: img, url: url, type: 'photo' };
+        }
+      }
+      return null;
+    }
+
+    function mountMedia(tile, media, num) {
+      const el = media.el;
+      el.style.position = 'absolute';
+      el.style.left = '0';
+      el.style.top = '0';
+      el.style.width = '100%';
+      el.style.height = '100%';
+      el.style.objectFit = 'cover';
+      el.style.display = 'block';
+      el.style.filter = MEDIA_FILTER;
+      el.style.transition = 'filter 0.5s, transform 0.8s';
+
+      if (media.type === 'photo') {
+        el.alt = 'Медиа ' + num;
+      } else {
+        const meta = tile.querySelector('.archive-meta');
+        if (meta) {
+          const tag = document.createElement('span');
+          tag.className = 'archive-desc';
+          tag.textContent = 'Видео';
+          meta.insertBefore(tag, meta.firstChild);
+        }
+        tile.addEventListener('mouseenter', function () {
+          const p = el.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+        tile.addEventListener('mouseleave', function () { el.pause(); });
+      }
+
+      tile.insertBefore(el, tile.firstChild);
+      tile.href = media.url;
+      tile.title = 'Открыть медиа ' + num;
+
+      const placeholder = tile.querySelector('.archive-center');
+      if (placeholder) placeholder.remove();
+
+      tile.addEventListener('mouseenter', function () {
+        el.style.filter = 'none';
+        el.style.transform = 'scale(1.04)';
+      });
+      tile.addEventListener('mouseleave', function () {
+        el.style.filter = MEDIA_FILTER;
+        el.style.transform = 'scale(1)';
+      });
+    }
+
+    mediaTiles.forEach(function (tile) {
+      const num = tile.getAttribute('data-media');
+      findMedia(num).then(function (media) {
+        if (!media) {
+          tile.removeAttribute('target');
+          tile.title = 'Файл images/' + num + '.* не найден';
+          return;
+        }
+        mountMedia(tile, media, num);
+      });
+    });
+  }
+
+  /* ---------- Вспышка ---------- */
   const flash = document.querySelector('.flash');
   if (flash) {
     flash.addEventListener('animationend', function () { flash.remove(); });
   }
+
 })();
