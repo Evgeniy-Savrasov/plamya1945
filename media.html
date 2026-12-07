@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медиа — ПЛАМЯ | Страйкбольный клуб</title>
+<meta name="description" content="Фото и видео с игр страйкбольного клуба «Пламя» на полигоне «Стальной Десант».">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene-bg"></div>
+<div class="smoke-layer"></div>
+<canvas id="particles"></canvas>
+
+<div class="flag">
+  <div class="flag-fabric"></div>
+  <div class="flag-pole"></div>
+</div>
+
+<div class="cursor-crosshair" id="cursor">
+  <svg viewBox="0 0 36 36" fill="none" stroke="#ffffff" stroke-width="1">
+    <circle cx="18" cy="18" r="11"></circle>
+    <line x1="18" y1="0" x2="18" y2="7"></line>
+    <line x1="18" y1="29" x2="18" y2="36"></line>
+    <line x1="0" y1="18" x2="7" y2="18"></line>
+    <line x1="29" y1="18" x2="36" y2="18"></line>
+  </svg>
+</div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+  <a class="logo" href="index.html"><span class="logo-mark">П</span>ПЛАМЯ</a>
+  <nav id="nav">
+    <a class="nav-link" href="index.html">О клубе</a>
+    <a class="nav-link" href="novosti.html">Новости</a>
+    <a class="nav-link active" href="media.html" aria-current="page">Медиа</a>
+    <a class="nav-link" href="raspisanie.html">Расписание</a>
+    <a class="nav-link" href="kontakty.html">Контакты</a>
+  </nav>
+  <div class="header-actions">
+    <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="false">Звук</button>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="section-label">Раздел 05</div>
+  <h1 class="section-title">Медиа</h1>
+</section>
+
+<section style="padding-top:0">
+  <p class="archive-intro">Материалы с проведённых мероприятий. Фотофиксация ведётся в ходе каждой игры. Часть документов находится в обработке.</p>
+
+  <div class="archive-grid">
+
+    <a class="archive-item" data-media="1" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">I</div></div>
+      <div class="archive-code">ОП-001</div>
+      <div class="archive-status archive">Архив</div>
+      <div class="archive-meta"><span class="archive-date">12.10.26</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="2" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">II</div></div>
+      <div class="archive-code">ОП-002</div>
+      <div class="archive-status active">Активно</div>
+      <div class="archive-meta"><span class="archive-date">26.10.26</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="3" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">III</div></div>
+      <div class="archive-code">ОП-003</div>
+      <div class="archive-status classified">Засекречено</div>
+      <div class="archive-meta"><span class="archive-date">02.11.26</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="4" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">IV</div></div>
+      <div class="archive-code">ОП-004</div>
+      <div class="archive-status archive">Архив</div>
+      <div class="archive-meta"><span class="archive-date">09.11.26</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="5" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">V</div></div>
+      <div class="archive-code">ОП-005</div>
+      <div class="archive-status active">Активно</div>
+      <div class="archive-meta"><span class="archive-date">16.11.26</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="6" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">VI</div></div>
+      <div class="archive-code">ОП-006</div>
+      <div class="archive-status classified">Засекречено</div>
+      <div class="archive-meta"><span class="archive-date">23.11.26</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="7" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">VII</div></div>
+      <div class="archive-code">ОП-007</div>
+      <div class="archive-status archive">Архив</div>
+      <div class="archive-meta"><span class="archive-date">—</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="8" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">VIII</div></div>
+      <div class="archive-code">ОП-008</div>
+      <div class="archive-status archive">Архив</div>
+      <div class="archive-meta"><span class="archive-date">—</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+    <a class="archive-item" data-media="9" target="_blank" rel="noopener noreferrer">
+      <div class="archive-center"><div class="archive-icon">IX</div></div>
+      <div class="archive-code">ОП-009</div>
+      <div class="archive-status active">Активно</div>
+      <div class="archive-meta"><span class="archive-date">29.11.26</span></div>
+      <div class="archive-line"></div>
+    </a>
+
+  </div>
+
+  <div class="archive-note">Материалы пополняются по итогам каждого мероприятия. Съёмка ведётся в ходе всех открытых игр.</div>
+</section>
+
+<footer>
+  <div class="slogan">ПЛАМЯ</div>
+  <div class="footer-links">
+    <a href="index.html">О клубе</a>
+    <a href="novosti.html">Новости</a>
+    <a href="media.html">Медиа</a>
+    <a href="raspisanie.html">Расписание игр</a>
+    <a href="kontakty.html">Контакты</a>
+  </div>
+  <div>Страйкбол · Ленинград · Красное Село</div>
+  <div class="copyright">© 2026 Страйкбольный клуб «Пламя»</div>
+</footer>
+
+<script src="common.js"></script>
+</body>
+</html>
